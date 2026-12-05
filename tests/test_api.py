@@ -20,7 +20,7 @@ def test_probabilite_dans_0_1():
 
 def test_client_recent_mensuel_a_risque():
     with TestClient(app) as c:
-        assert c.post("/predict", json=RISQUE).json()["classe"] == 0   # CASSÉ VOLONTAIREMENT (devrait être 1)
+        assert c.post("/predict", json=RISQUE).json()["classe"] == 1
 
 
 def test_contrat_inconnu_422():
