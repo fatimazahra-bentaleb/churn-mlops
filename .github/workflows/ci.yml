@@ -51,8 +51,11 @@ jobs:
       - name: Vérifier que les DAGs se chargent
         run: |
           python - <<'EOF'
-          from airflow.models.dagbag import DagBag
-          bag = DagBag(include_examples=False)
+          try:
+              from airflow.dag_processing.dagbag import DagBag
+          except ImportError:
+              from airflow.models.dagbag import DagBag
+          bag = DagBag()
           print("DAGs :", sorted(bag.dags))
           assert not bag.import_errors, bag.import_errors
           attendus = {"dataops_preparation", "mlops_entrainement"}
