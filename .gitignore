@@ -5,3 +5,7 @@ mlflow.db
 airflow/
 data/interim/
 .pytest_cache/
+
+model/model.joblib
+data/raw/clients.csv
+data/processed/clients_propres.csv
